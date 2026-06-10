@@ -29,7 +29,7 @@ export default function WhyPHA() {
 
   return (
     <section id="why" className="py-24 px-6 relative overflow-hidden bg-[#000000]">
-      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "radial-gradient(circle, #ffffff22 1px, transparent 1px)", backgroundSize: "28px 28px", zIndex: 0 }} />
+      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "radial-gradient(circle, rgba(79,70,229,0.08) 1px, transparent 1px)", backgroundSize: "28px 28px", zIndex: 0 }} />
       <div className="relative z-10 max-w-[1200px] mx-auto">
 
         {/* Header */}
@@ -37,13 +37,13 @@ export default function WhyPHA() {
           <h2 className="font-black text-4xl lg:text-5xl text-white mb-3">
             Por qué elegirnos
           </h2>
-          <p className="text-[#888888] text-lg max-w-xl">
+          <p className="text-[#6B7280] text-lg max-w-xl">
             Cuatro razones para empezar tu carrera tech con nosotros.
           </p>
         </div>
 
         {/* Grid */}
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {features.map(({title, desc }, i) => (
             <motion.div
               key={title}
@@ -51,12 +51,11 @@ export default function WhyPHA() {
               animate={inView ? { opacity: 1, filter: "blur(0px)", y: 0 } : {}}
               transition={{ duration: 0.6, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
               className={
-                "px-8 py-8 border border-[#222222] rounded-xl lg:rounded-none lg:border-0 lg:border-r " +
-                (i < features.length - 1 ? "lg:border-[#222222]" : "lg:border-transparent")
+                "px-8 py-8 border border-white/8 rounded-xl bg-[#141414]"
               }
             >
               <h3 className="text-lg font-bold text-[#ffffff] mb-2">{title}</h3>
-              <p className="text-sm text-[#888888] leading-relaxed">{desc}</p>
+              <p className="text-sm text-[#6B7280] leading-relaxed">{desc}</p>
             </motion.div>
           ))}
         </div>

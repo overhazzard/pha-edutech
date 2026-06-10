@@ -26,7 +26,7 @@ export default function ForWho() {
       id="forwhom"
       className="py-24 px-6 relative overflow-hidden bg-[#000000]"
     >
-      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "radial-gradient(circle, #ffffff22 1px, transparent 1px)", backgroundSize: "28px 28px", zIndex: 0 }} />
+      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "radial-gradient(circle, rgba(79,70,229,0.08) 1px, transparent 1px)", backgroundSize: "28px 28px", zIndex: 0 }} />
       {/* Overlay */}
       <div
         aria-hidden
@@ -48,7 +48,8 @@ export default function ForWho() {
           {cards.map(({ title, desc }, i) => (
             <motion.div
               key={title}
-              className="relative bg-[#111111] border border-[#222222] rounded-2xl p-6 pt-8 overflow-hidden hover:border-[#333333] transition-colors duration-300"
+              className="relative rounded-2xl p-6 pt-8 overflow-hidden transition-colors duration-300"
+              style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)" }}
               initial={{ opacity: 0, x: i === 0 ? -60 : i === 2 ? 60 : 0, y: i === 1 ? 60 : 0 }}
               animate={inView ? { opacity: 1, x: 0, y: 0 } : {}}
               transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -57,10 +58,10 @@ export default function ForWho() {
               <div
                 aria-hidden
                 className="absolute top-0 left-6"
-                style={{ width: 40, height: 2, background: "#ffffff" }}
+                style={{ width: 40, height: 2, background: "#4F46E5" }}
               />
               <h3 className="font-semibold text-white text-base mb-2.5">{title}</h3>
-              <p className="text-[#888888] text-sm leading-relaxed">{desc}</p>
+              <p className="text-[#6B7280] text-sm leading-relaxed">{desc}</p>
             </motion.div>
           ))}
         </div>

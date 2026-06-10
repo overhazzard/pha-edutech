@@ -249,8 +249,8 @@ function FloatingIcon({
   const InlineSVG = inline ? inlineMap[inline] : null;
   return (
     <div
-      className={`absolute ${sizeMap[size]} rounded-2xl bg-[#1a1a1a] border border-[#272727] shadow-xl flex items-center justify-center hidden lg:flex`}
-      style={{ ...style, animation: `heroFloat 4s ease-in-out infinite`, animationDelay: delay }}
+      className={`absolute ${sizeMap[size]} rounded-2xl shadow-xl flex items-center justify-center hidden lg:flex`}
+      style={{ ...style, background: "#141414", border: "1px solid rgba(255,255,255,0.08)", animation: `heroFloat 4s ease-in-out infinite`, animationDelay: delay }}
     >
       {InlineSVG ? (
         <InlineSVG className={imgSizeMap[size]} />
@@ -307,7 +307,7 @@ export function HeroSection02() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,207,207,0.06) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(79,70,229,0.08) 0%, transparent 70%)",
         }}
       />
 
@@ -330,7 +330,7 @@ export function HeroSection02() {
           ].map(({ src, alt, inline, mobile }) => {
             const InlineSVG = inline ? (mobile && inline === "teams" ? TeamsMobileSVG : inlineMap[inline]) : null;
             return (
-              <div key={alt} className="h-12 w-12 rounded-xl bg-[#1a1a1a] border border-[#272727] flex items-center justify-center">
+              <div key={alt} className="h-12 w-12 rounded-xl flex items-center justify-center" style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)" }}>
                 {InlineSVG ? <InlineSVG className="h-7 w-7" /> : <img src={src!} alt={alt} className="h-7 w-7" />}
               </div>
             );
@@ -341,9 +341,9 @@ export function HeroSection02() {
         <h1 className="font-bold tracking-tight leading-tight mb-4 lg:mb-6 flex flex-col items-center">
           <span className="text-white text-4xl md:text-6xl lg:text-8xl lg:whitespace-nowrap">Aprende programación</span>
           <span className="relative text-white text-4xl md:text-6xl lg:text-8xl">
-            desde <span className="text-[#0891b2]">{typedCero}<span className={`animate-pulse ${typedCero === "cero" ? "opacity-0" : "opacity-100"} transition-opacity duration-300`}>|</span></span>
+            desde <span className="text-white">{typedCero}<span className={`animate-pulse ${typedCero === "cero" ? "opacity-0" : "opacity-100"} transition-opacity duration-300`}>|</span></span>
             <span
-              className="absolute left-0 bottom-0 h-[3px] w-full bg-[#ffffff] origin-left"
+              className="absolute left-0 bottom-0 h-[3px] w-full bg-[#4F46E5] origin-left"
               style={{ animation: "underlineGrow 0.6s ease-out 0.3s both" }}
             />
           </span>
@@ -356,7 +356,7 @@ export function HeroSection02() {
         `}</style>
 
         {/* Subtítulo */}
-        <p className="text-sm md:text-base lg:text-lg text-[#888888] max-w-xl mb-6 lg:mb-10 leading-relaxed px-4 md:px-0">
+        <p className="text-sm md:text-base lg:text-lg text-[#6B7280] max-w-xl mb-6 lg:mb-10 leading-relaxed px-4 md:px-0">
           No necesitas experiencia, no necesitas un título, solo las ganas de ser diferente. <span className="text-white font-medium"> Tu futuro profesional empieza aquí.</span>
         </p>
 
@@ -366,14 +366,14 @@ export function HeroSection02() {
             href="https://wa.me/51932927716?text=Hola%2C%20quiero%20empezar%20en%20P.H.A%20EduTech"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-[#ffffff] text-black font-bold rounded-[6px] px-8 h-14 text-base hover:opacity-90 transition-opacity shadow-[0_0_24px_rgba(30,95,116,0.3)] w-full max-w-[280px] mx-auto sm:mx-0 sm:w-auto sm:max-w-none"
+            className="flex items-center justify-center gap-2 bg-[#4F46E5] text-white font-bold rounded-[6px] px-8 h-14 text-base hover:opacity-90 transition-opacity shadow-[0_0_24px_rgba(79,70,229,0.4)] w-full max-w-[280px] mx-auto sm:mx-0 sm:w-auto sm:max-w-none"
           >
             <IconBrandWhatsapp size={20} />
             Empieza ahora
           </a>
           <a
             href="#courses"
-            className="flex items-center justify-center gap-2 border border-[#333333] text-white rounded-[6px] px-8 h-14 text-base hover:border-[#555555] transition-colors w-full max-w-[280px] mx-auto sm:mx-0 sm:w-auto sm:max-w-none"
+            className="flex items-center justify-center gap-2 text-white rounded-[6px] px-8 h-14 text-base hover:border-white/20 transition-colors w-full max-w-[280px] mx-auto sm:mx-0 sm:w-auto sm:max-w-none" style={{ border: "1px solid rgba(255,255,255,0.12)" }}
           >
             Explorar Cursos
             <IconArrowRight size={18} />
@@ -381,14 +381,14 @@ export function HeroSection02() {
         </div>
 
         {/* Social proof */}
-        <div className="mt-10 flex items-center gap-3 text-sm text-[#555555]">
+        <div className="mt-10 flex items-center gap-3 text-sm text-[#6B7280]">
           {/* Avatar único */}
           <div className="h-8 w-8 rounded-full bg-[#2a2a2a] border border-white/20 flex items-center justify-center shrink-0">
             <UserRound size={16} className="text-white" />
           </div>
           <span>+150 alumnos ya impulsaron su carrera con nosotros</span>
           {/* Separador */}
-          <span className="text-[#333] px-1">|</span>
+          <span className="px-1" style={{ color: "rgba(255,255,255,0.15)" }}>|</span>
           {/* Reloj + texto */}
           <div className="h-8 w-8 rounded-full bg-[#2a2a2a] border border-white/20 flex items-center justify-center shrink-0">
             <Clock size={16} className="text-white" />

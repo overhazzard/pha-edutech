@@ -44,7 +44,7 @@ export default function WhatsAppButton() {
                 rel="noopener noreferrer"
                 aria-label={label}
                 className="group w-11 h-11 rounded-full flex items-center justify-center transition-colors duration-200"
-                style={{ background: "#111111", border: "1px solid #222222" }}
+                style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)" }}
                 initial={{ opacity: 0, scale: 0, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0, y: 10 }}
@@ -56,8 +56,8 @@ export default function WhatsAppButton() {
                 }}
                 onMouseLeave={(e) => {
                   const el = e.currentTarget;
-                  el.style.background = "#111111";
-                  el.style.borderColor = "#222222";
+                  el.style.background = "#141414";
+                  el.style.borderColor = "rgba(255,255,255,0.08)";
                 }}
               >
                 <Icon size={20} className="text-white transition-colors duration-200" />
@@ -72,7 +72,7 @@ export default function WhatsAppButton() {
         onClick={() => setOpen((v) => !v)}
         aria-label="Redes sociales"
         className="group w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-200"
-        style={{ background: "#111111", border: "1px solid #444444" }}
+        style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)" }}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.6, type: "spring", stiffness: 200 }}
@@ -82,7 +82,7 @@ export default function WhatsAppButton() {
           (e.currentTarget as HTMLButtonElement).style.borderColor = "#ffffff";
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.borderColor = "#444444";
+          (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.08)";
         }}
       >
         <IconDots
@@ -97,7 +97,8 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center hover:bg-[#f0f0f0] transition-colors duration-200 shadow-lg"
+        className="w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-200 shadow-lg"
+        style={{ background: "#4F46E5", boxShadow: "0 0 20px rgba(79,70,229,0.4)" }}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.5, type: "spring", stiffness: 200 }}

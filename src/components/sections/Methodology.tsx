@@ -35,7 +35,7 @@ export default function Methodology() {
           <h2 className="font-black text-4xl lg:text-5xl text-white mb-3 lg:whitespace-nowrap">
             Así aprenderás con nosotros
           </h2>
-          <p className="text-[#888888] text-lg">
+          <p className="text-[#6B7280] text-lg">
             Simple, claro y pensado para quien empieza desde cero.
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function Methodology() {
                     animate={inView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.4, delay: i * 0.2 }}
                     className="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm shrink-0 z-10"
-                    style={{ borderColor: "#ffffff", color: "#ffffff", background: "transparent" }}
+                    style={{ borderColor: "#4F46E5", color: "#4F46E5", background: "transparent", fontFamily: "var(--font-space-mono)" }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </motion.div>
@@ -65,7 +65,7 @@ export default function Methodology() {
                       animate={inView ? { scaleY: 1 } : {}}
                       transition={{ duration: 0.4, delay: i * 0.2 + 0.3 }}
                       className="w-[2px] flex-1 my-1"
-                      style={{ background: "#222222", transformOrigin: "top" }}
+                      style={{ background: "rgba(79,70,229,0.25)", transformOrigin: "top" }}
                     />
                   )}
                 </div>
@@ -78,7 +78,7 @@ export default function Methodology() {
                   transition={{ duration: 0.5, delay: i * 0.2 + 0.1 }}
                 >
                   <h3 className="font-bold text-lg text-white mb-2">{title}</h3>
-                  <p className="text-sm text-[#888888] leading-relaxed">{desc}</p>
+                  <p className="text-sm text-[#6B7280] leading-relaxed">{desc}</p>
                 </motion.div>
 
               </div>

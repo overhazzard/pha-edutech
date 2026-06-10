@@ -59,7 +59,7 @@ export const Navbar = ({ children, className }: NavbarProps) => {
   return (
     <motion.div
       ref={ref}
-      className={cn("fixed inset-x-0 top-0 z-50 w-full border-b border-[#222222]", className)}
+      className={cn("fixed inset-x-0 top-0 z-50 w-full lg:border-b lg:border-white/8", className)}
       style={{ background: "rgba(10,10,10,0.8)", backdropFilter: "blur(12px)" }}
     >
       {React.Children.map(children, (child) =>
@@ -107,12 +107,12 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           href={item.link}
           onMouseEnter={() => setHovered(idx)}
           onClick={onItemClick}
-          className="relative px-4 py-2 text-[#888888] hover:text-white transition-colors duration-200"
+          className="relative px-4 py-2 text-[#6B7280] hover:text-white transition-colors duration-200"
         >
           {hovered === idx && (
             <motion.div
               layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full bg-[#161616]"
+              className="absolute inset-0 h-full w-full rounded-full bg-[#1a1a1a]"
             />
           )}
           <span className="relative z-20">{item.name}</span>
@@ -127,19 +127,16 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
     <motion.div
       animate={{
         backdropFilter: "blur(12px)",
-        boxShadow: visible
-          ? "0 0 0 1px rgba(0,207,207,0.15), 0 8px 32px rgba(0,0,0,0.4)"
-          : "none",
-        width: visible ? "92%" : "100%",
-        paddingRight: visible ? "12px" : "0px",
-        paddingLeft: visible ? "12px" : "0px",
-        borderRadius: visible ? "12px" : "2rem",
-        y: visible ? 0 : 0,
+        boxShadow: "none",
+        width: "calc(100% - 2rem)",
+        paddingRight: "0px",
+        paddingLeft: "0px",
+        borderRadius: "16px",
         backgroundColor: "rgba(10,10,10,0.8)",
       }}
       transition={{ type: "tween", duration: 0.2, ease: "easeOut" }}
       className={cn(
-        "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between px-0 py-2 lg:hidden border border-[#222222]",
+        "relative z-50 mx-auto flex w-full flex-col items-center justify-between px-0 py-2 lg:hidden border border-white/8 overflow-hidden",
         className,
       )}
     >
@@ -150,7 +147,7 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
 
 export const MobileNavHeader = ({ children, className }: MobileNavHeaderProps) => {
   return (
-    <div className={cn("flex w-full flex-row items-center justify-between", className)}>
+    <div className={cn("flex w-full flex-row items-center justify-between px-4 py-2", className)}>
       {children}
     </div>
   );
@@ -170,7 +167,7 @@ export const MobileNavMenu = ({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           className={cn(
-            "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-2xl border border-[#222222] bg-[#0A0A0A]/95 backdrop-blur-md px-6 py-8",
+            "w-full flex flex-col items-start justify-start gap-4 px-4 pb-6 pt-4 border-t border-white/8 mt-2",
             className,
           )}
         >
@@ -217,13 +214,13 @@ export const NavbarButton = ({
 
   const variants = {
     primary:
-      "bg-white text-black shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
+      "bg-[#4F46E5] text-white shadow-[0_0_16px_rgba(79,70,229,0.4)]",
     secondary:
-      "bg-transparent text-[#888888] hover:text-white",
+      "bg-transparent text-[#6B7280] hover:text-white",
     dark:
-      "bg-[#111111] text-white border border-[#333333] hover:border-[#555555]",
+      "bg-[#141414] text-white border border-white/8 hover:border-white/20",
     cyan:
-      "bg-[#ffffff] text-black shadow-[0_0_16px_rgba(0,207,207,0.3)]",
+      "bg-[#4F46E5] text-white shadow-[0_0_16px_rgba(79,70,229,0.4)]",
   };
 
   return (

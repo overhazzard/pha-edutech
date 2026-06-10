@@ -44,14 +44,14 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="py-24 px-6 relative overflow-hidden bg-[#000000]">
-      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "radial-gradient(circle, #ffffff22 1px, transparent 1px)", backgroundSize: "28px 28px", zIndex: 0 }} />
+      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "radial-gradient(circle, rgba(79,70,229,0.08) 1px, transparent 1px)", backgroundSize: "28px 28px", zIndex: 0 }} />
       <div className="relative z-10 max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-14">
           <h2 className="font-black text-4xl lg:text-5xl text-white mb-3">
             Resolvemos tus dudas
           </h2>
-          <p className="text-[#888888] text-lg">
+          <p className="text-[#6B7280] text-lg">
             Todo lo que necesitas saber antes de empezar.
           </p>
         </div>
@@ -71,12 +71,13 @@ export default function FAQ() {
               <AccordionItem
                 key={i}
                 value={i}
-                className="bg-[#111111] border border-[#222222] rounded-xl px-5 data-[state=open]:border-[#333333] transition-colors duration-200"
+                className="rounded-xl px-5 data-[state=open]:border-[#4F46E5]/40 transition-colors duration-200"
+                style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)" }}
               >
-                <AccordionTrigger className="text-white hover:text-[#888888] text-left text-sm font-semibold py-5 hover:no-underline transition-colors duration-200 [&>svg]:text-[#888888]">
+                <AccordionTrigger className="text-white text-left text-sm font-semibold py-5 hover:no-underline transition-colors duration-200 [&>svg]:text-[#6B7280]">
                   {q}
                 </AccordionTrigger>
-                <AccordionContent className="text-[#888888] text-sm leading-relaxed pb-5">
+                <AccordionContent className="text-[#6B7280] text-sm leading-relaxed pb-5">
                   {a}
                 </AccordionContent>
               </AccordionItem>

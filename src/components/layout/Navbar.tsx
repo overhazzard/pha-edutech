@@ -46,6 +46,12 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
+function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) {
+  e.preventDefault();
+  const el = document.getElementById(sectionId);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
 export default function NavbarPHA() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const activeSection = useActiveSection(navItems.map((i) => i.sectionId));
@@ -55,13 +61,13 @@ export default function NavbarPHA() {
       {/* ── Desktop ── */}
       <NavBody>
         {/* Logo */}
-        <a href="#" className="relative z-20 flex items-center gap-2 px-2 py-1">
+        <a href="/" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="relative z-20 flex items-center gap-2 px-2 py-1">
           <img
             src="/favicon.png"
             alt="P.H.A EduTech"
             width={44}
             height={44}
-            className="h-14 w-14 rounded-full object-cover border border-[#333333]"
+            className="h-14 w-14 rounded-full object-cover border border-white/8"
           />
           <span className="font-bold text-white text-sm tracking-tight hidden xl:block">
             P.H.A EduTech
@@ -76,9 +82,10 @@ export default function NavbarPHA() {
               <a
                 key={item.link}
                 href={item.link}
+                onClick={(e) => scrollToSection(e, item.sectionId)}
                 className="text-sm transition-colors duration-200"
                 style={{
-                  color: isActive ? "#ffffff" : "#888888",
+                  color: isActive ? "#ffffff" : "#6B7280",
                   fontWeight: isActive ? 500 : 400,
                 }}
               >
@@ -96,8 +103,8 @@ export default function NavbarPHA() {
             rel="noopener noreferrer"
             variant="cyan"
           >
-            <IconBrandWhatsapp size={16} className="text-black" />
-            <span className="text-black">Inscríbete</span>
+            <IconBrandWhatsapp size={16} className="text-white" />
+            <span className="text-white">Inscríbete</span>
           </NavbarButton>
         </div>
       </NavBody>
@@ -111,7 +118,7 @@ export default function NavbarPHA() {
               alt="P.H.A EduTech"
               width={40}
               height={40}
-              className="h-13 w-13 rounded-full object-cover border border-[#333333]"
+              className="h-9 w-9 rounded-full object-cover border border-white/8"
             />
             <span className="font-bold text-white text-sm">P.H.A EduTech</span>
           </a>
@@ -129,8 +136,8 @@ export default function NavbarPHA() {
             <a
               key={item.link}
               href={item.link}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full text-[#888888] hover:text-white transition-colors text-base font-medium py-1 border-b border-[#1a1a1a] last:border-0"
+              onClick={(e) => { scrollToSection(e, item.sectionId); setIsMobileMenuOpen(false); }}
+              className="w-full text-[#6B7280] hover:text-white transition-colors text-base font-medium py-1 border-b border-white/5 last:border-0"
             >
               {item.name}
             </a>
@@ -143,8 +150,8 @@ export default function NavbarPHA() {
             className="w-full mt-2"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            <IconBrandWhatsapp size={16} className="text-black" />
-            <span className="text-black">Inscríbete por WhatsApp</span>
+            <IconBrandWhatsapp size={16} className="text-white" />
+            <span className="text-white">Inscríbete por WhatsApp</span>
           </NavbarButton>
         </MobileNavMenu>
       </MobileNav>

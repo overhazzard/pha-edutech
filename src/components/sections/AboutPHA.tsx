@@ -30,9 +30,9 @@ export default function AboutPHA() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 className="text-4xl lg:text-5xl font-black text-white leading-tight mb-4 lg:whitespace-nowrap">
-            Sin miedo a <span style={{ color: "#ffffff" }}>empezar</span>
+            Sin miedo a empezar
           </h2>
-          <p className="text-[#888888] text-base leading-relaxed">
+          <p className="text-[#6B7280] text-base leading-relaxed">
             P.H.A EduTech nació para quienes sienten que la tecnología no es para ellos. Somos una academia peruana que cree que cualquier persona, sin importar su punto de partida, puede construir una carrera en el mundo tech.
           </p>
         </motion.div>
@@ -43,7 +43,7 @@ export default function AboutPHA() {
             <motion.div
               key={label}
               className="py-8"
-              style={{ borderBottom: i < blocks.length - 1 ? "1px solid #222222" : "none" }}
+              style={{ borderBottom: i < blocks.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none" }}
               initial={{ opacity: 0, x: 32 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -53,7 +53,7 @@ export default function AboutPHA() {
                   {label}
                 </span>
               </div>
-              <p className="text-base text-[#888888] leading-relaxed">{text}</p>
+              <p className="text-base text-[#6B7280] leading-relaxed">{text}</p>
             </motion.div>
           ))}
         </div>
