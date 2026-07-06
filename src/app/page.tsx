@@ -1,26 +1,25 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import { HeroSection02 } from "@/components/ui/hero-02";
-import AboutPHA from "@/components/sections/AboutPHA";
-import WhyPHA from "@/components/sections/WhyPHA";
+import Hero from "@/components/sections/Hero";
 import Courses from "@/components/sections/Courses";
-import ForWho from "@/components/sections/ForWho";
+import Talleres from "@/components/sections/Talleres";
+import Seminarios from "@/components/sections/Seminarios";
 import Methodology from "@/components/sections/Methodology";
-import FAQ from "@/components/sections/FAQ";
+import Mentor from "@/components/sections/Mentor";
 import CTAFinal from "@/components/sections/CTAFinal";
+
 export default function Home() {
   return (
     <>
       <Navbar />
       <main>
-        <HeroSection02 />
-        <AboutPHA />
-        <WhyPHA />
+        <Hero />
         <Courses />
-        <ForWho />
+        <Seminarios />
+        <Talleres />
+        <Mentor />
         <Methodology />
-        <FAQ />
         <CTAFinal />
       </main>
       <Footer />

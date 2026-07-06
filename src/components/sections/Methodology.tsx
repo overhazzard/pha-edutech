@@ -1,92 +1,81 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-
 const steps = [
-  {
-    title: "Te inscribes",
-    desc: "Escríbenos por WhatsApp y te guiamos en todo el proceso. Solo necesitamos tu correo para enviarte los links de las sesiones.",
-  },
-  {
-    title: "Clases en vivo por Teams",
-    desc: "Cada sesión es en Microsoft Teams. Interactúa, pregunta y aprende en tiempo real con el grupo.",
-  },
-  {
-    title: "Repasa cuando quieras",
-    desc: "Después de cada clase tienes acceso a la grabación para repasar sin límite de tiempo ni fecha de vencimiento.",
-  },
-  {
-    title: "Obtén tu certificado",
-    desc: "Al completar el curso recibes tu certificado de participación, listo para agregar a tu CV y LinkedIn.",
-  },
+  { num: "01", title: "Elige tu especialidad", desc: "Elige la ruta que quieres dominar hoy para empezar a crear." },
+  { num: "02", title: "Separa tu vacante", desc: "Mándanos un mensaje por WhatsApp y asegura tu cupo al toque en minutos." },
+  { num: "03", title: "Conéctate en vivo", desc: "Entra a las clases online y avanza paso a paso con el apoyo directo del mentor." },
+  { num: "04", title: "Crea y certifícate", desc: "Construye proyectos reales para tu portafolio y acredita tus nuevas habilidades." },
 ];
 
 export default function Methodology() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
-
   return (
-    <section id="methodology" className="py-24 px-6 bg-[#0A0A0A]">
-      <div className="max-w-[680px] mx-auto">
-
+    <section id="como-funciona" style={{ backgroundColor: "#fafaf9", padding: "80px 24px" }}>
+      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <h2 className="font-black text-4xl lg:text-5xl text-white mb-3 lg:whitespace-nowrap">
-            Así aprenderás con nosotros
+        <div style={{ marginBottom: "56px", textAlign: "center" }}>
+          <h2 style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "clamp(32px, 4.5vw, 48px)", fontWeight: 800, color: "#0f172a", letterSpacing: "-0.02em", lineHeight: 1.15 }}>
+            Proceso de Inscripción
           </h2>
-          <p className="text-[#6B7280] text-lg">
-            Simple, claro y pensado para quien empieza desde cero.
-          </p>
         </div>
 
-        {/* Timeline */}
-        <div ref={ref} className="flex flex-col">
-          {steps.map(({ title, desc }, i) => {
-            const isLast = i === steps.length - 1;
-            return (
-              <div key={title} className="flex flex-row gap-6">
+        {/* Steps Grid */}
+        <div className="como-row" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "32px", position: "relative" }}>
 
-                {/* Left: circle + connector */}
-                <div className="flex flex-col items-center">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.4, delay: i * 0.2 }}
-                    className="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm shrink-0 z-10"
-                    style={{ borderColor: "#4F46E5", color: "#4F46E5", background: "transparent", fontFamily: "var(--font-space-mono)" }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </motion.div>
-
-                  {!isLast && (
-                    <motion.div
-                      initial={{ scaleY: 0 }}
-                      animate={inView ? { scaleY: 1 } : {}}
-                      transition={{ duration: 0.4, delay: i * 0.2 + 0.3 }}
-                      className="w-[2px] flex-1 my-1"
-                      style={{ background: "rgba(79,70,229,0.25)", transformOrigin: "top" }}
-                    />
-                  )}
-                </div>
-
-                {/* Right: content */}
-                <motion.div
-                  className={"max-w-[560px] " + (!isLast ? "pb-8" : "")}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: i * 0.2 + 0.1 }}
+          {steps.map((step) => (
+            <div key={step.num} className="step-container" style={{ position: "relative", zIndex: 1 }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+                <span
+                  className="step-badge"
+                  style={{
+                    position: "relative",
+                    zIndex: 2,
+                    flexShrink: 0,
+                    width: "48px",
+                    height: "48px",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #cbd5e1",
+                    color: "#254fc2",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontWeight: 800,
+                    fontSize: "16px",
+                    marginBottom: "20px",
+                    boxShadow: "0 2px 8px rgba(15,23,42,0.03)",
+                  }}
                 >
-                  <h3 className="font-bold text-lg text-white mb-2">{title}</h3>
-                  <p className="text-sm text-[#6B7280] leading-relaxed">{desc}</p>
-                </motion.div>
-
+                  {step.num}
+                </span>
+                <p style={{ fontWeight: 700, fontSize: "16px", color: "#0f172a", marginBottom: "8px" }}>
+                  {step.title}
+                </p>
+                <p style={{ color: "#475569", fontSize: "13px", lineHeight: "1.6", margin: 0 }}>
+                  {step.desc}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
-
       </div>
+
+      <style>{`
+        .step-badge {
+          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease !important;
+        }
+        .step-container:hover .step-badge {
+          transform: translateY(-2px) scale(1.05);
+          border-color: #254fc2 !important;
+          box-shadow: 0 4px 12px rgba(37,79,194,0.15) !important;
+        }
+        @media (max-width: 900px) {
+          .como-row { grid-template-columns: repeat(2, 1fr) !important; gap: 40px 24px !important; }
+          .como-line { display: none !important; }
+        }
+        @media (max-width: 540px) {
+          .como-row { grid-template-columns: 1fr !important; gap: 32px !important; }
+        }
+      `}</style>
     </section>
   );
 }

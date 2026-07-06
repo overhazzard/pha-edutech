@@ -33,7 +33,7 @@ export default function AboutPHA() {
             Sin miedo a empezar
           </h2>
           <p className="text-[#6B7280] text-base leading-relaxed">
-            P.H.A EduTech nació para quienes sienten que la tecnología no es para ellos. Somos una academia peruana que cree que cualquier persona, sin importar su punto de partida, puede construir una carrera en el mundo tech.
+            PHA Edutech nació para quienes sienten que la tecnología no es para ellos. Somos una academia peruana que cree que cualquier persona, sin importar su punto de partida, puede construir una carrera en el mundo tech.
           </p>
         </motion.div>
 

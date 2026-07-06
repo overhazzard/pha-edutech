@@ -1,123 +1,133 @@
-"use client";
-
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { IconCheck } from "@tabler/icons-react";
-import { useForm, ValidationError } from "@formspree/react";
-
-const benefits = [
-  "Seminario gratis incluido (valor S/20)",
-  "Acceso a grupo WhatsApp exclusivo",
-  "Recursos, roadmaps y libros compartidos",
-  "Certificado de participación incluido",
-  "Grabaciones de cada sesión disponibles",
-  "Sin pagos ocultos ni mensualidades",
-];
-
 export default function CTAFinal() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const [formspree, handleSubmit] = useForm("mqadojpp");
-
-  const inputClass =
-    "w-full text-white text-sm rounded-[6px] px-4 py-3 outline-none placeholder-[#6B7280] transition-colors duration-200 focus:border-[#4F46E5] appearance-none";
-  const inputStyle = { background: "#0A0A0A", border: "1px solid rgba(255,255,255,0.08)" };
-
   return (
-    <section id="cta-final" className="py-24 px-6 bg-[#0A0A0A]" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-      <motion.div
-        ref={ref}
-        className="max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-16 items-start"
-        initial={{ opacity: 0, y: 20 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5 }}
+    <section
+      style={{
+        backgroundColor: "#000000",
+        padding: "96px 24px",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Decorative circles */}
+      <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <div style={{ position: "absolute", top: "-80px", left: "-80px", width: "320px", height: "320px", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.05)" }} />
+        <div style={{ position: "absolute", bottom: "-100px", right: "-60px", width: "400px", height: "400px", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.05)" }} />
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "600px", height: "600px", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.03)" }} />
+      </div>
+
+      <div
+        style={{ position: "relative", maxWidth: "1100px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "center" }}
+        className="ebook-grid"
       >
-        {/* Columna izquierda */}
-        <div className="flex-1">
-          <span className="text-xs uppercase tracking-widest mb-4 block" style={{ color: "#4F46E5", fontFamily: "var(--font-space-mono)" }}>Inscríbete</span>
-          <h2 className="font-black text-4xl lg:text-5xl text-white leading-tight">
-            Da el primer paso hoy
+        {/* Portada ebook */}
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }} className="ebook-img">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/ebook.png"
+            alt="¿Cómo sobrevivir a la universidad? — Ebook de PHA Edutech"
+            style={{ width: "100%", maxWidth: "260px", height: "auto", objectFit: "contain", display: "block", borderRadius: "8px", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}
+          />
+        </div>
+
+        {/* Content */}
+        <div>
+          <span
+            style={{
+              display: "inline-block",
+              backgroundColor: "#00bf63",
+              color: "#0d0d0d",
+              fontWeight: 800,
+              fontSize: "12px",
+              padding: "4px 12px",
+              borderRadius: "4px",
+              textTransform: "uppercase",
+              letterSpacing: "0.08em",
+              marginBottom: "20px",
+            }}
+          >
+            Gratis
+          </span>
+
+          <h2
+            style={{
+              fontSize: "clamp(28px, 4vw, 44px)",
+              fontWeight: 800,
+              color: "#fafaf9",
+              lineHeight: 1.15,
+              marginBottom: "16px",
+            }}
+          >
+            ¿Cómo sobrevivir a la universidad?
           </h2>
-          <p className="text-[#6B7280] text-sm leading-relaxed mt-4">
-            Completa el formulario y te contactamos en menos de 24 horas.
+
+          <p style={{ color: "#bec4c7", fontSize: "16px", lineHeight: "1.7", marginBottom: "32px" }}>
+            Una guía honesta para estudiantes de ingeniería y carreras tech. Estrategias reales para no morir en el intento.
           </p>
-          <ul className="mt-8 flex flex-col gap-3">
-            {benefits.map((b) => (
-              <li key={b} className="flex items-center gap-3 text-sm text-[#6B7280]">
-                <IconCheck size={16} className="shrink-0" style={{ color: "#4F46E5" }} />
-                {b}
-              </li>
-            ))}
-          </ul>
+
+          <a
+            href="https://wa.me/51932927716"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              backgroundColor: "#00bf63",
+              color: "#0d0d0d",
+              fontWeight: 700,
+              fontSize: "16px",
+              padding: "16px 32px",
+              borderRadius: "8px",
+              textDecoration: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Descargar gratis
+          </a>
         </div>
+      </div>
 
-        {/* Columna derecha — Formulario */}
-        <div className="flex-1 w-full rounded-[12px] p-8" style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)" }}>
-          {formspree.succeeded ? (
-            <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-              <IconCheck size={40} className="text-white" />
-              <p className="text-white font-bold text-lg">¡Solicitud enviada!</p>
-              <p className="text-[#6B7280] text-sm">Te contactamos en menos de 24 horas.</p>
-            </div>
-          ) : (
-          <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+      {/* Brillo blanco de fondo al final de la sección */}
+      <img
+        src="/glow-white.png"
+        alt=""
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          bottom: "-120px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "100%",
+          minWidth: "2000px",
+          height: "auto",
+          opacity: 0.3,
+          pointerEvents: "none",
+          userSelect: "none",
+          zIndex: 0,
+        }}
+      />
 
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#6B7280]">Nombre completo *</label>
-              <input type="text" name="nombre" placeholder="Tu nombre" required className={inputClass} style={{ background: "#0A0A0A", border: "1px solid rgba(255,255,255,0.08)" }} />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#6B7280]">WhatsApp / Teléfono *</label>
-              <input type="tel" name="telefono" placeholder="+51 999 999 999" required className={inputClass} style={inputStyle} />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#6B7280]">Correo electrónico *</label>
-              <input type="email" name="email" placeholder="tu@correo.com" required className={inputClass} style={inputStyle} />
-              <ValidationError field="email" prefix="Email" errors={formspree.errors} className="text-red-400 text-xs" />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#6B7280]">¿Qué curso te interesa? *</label>
-              <div className="relative">
-                <select name="curso" required defaultValue="" className={inputClass + " pr-10"} style={inputStyle}>
-                  <option value="" disabled>Selecciona un curso</option>
-                  <option value="Desarrollo Web Moderno con IA">Desarrollo Web Moderno con IA</option>
-                  <option value="Python Fundamentals">Python Fundamentals</option>
-                  <option value="Lógica de Programación desde cero">Lógica de Programación desde cero</option>
-                </select>
-                <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#6B7280" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#6B7280]">¿Alguna pregunta? (opcional)</label>
-              <textarea name="mensaje" placeholder="Escríbenos lo que necesitas saber..." rows={3} className={inputClass + " resize-none"} style={inputStyle} />
-            </div>
-
-            <button
-              type="submit"
-              disabled={formspree.submitting}
-              className="w-full text-white font-bold text-sm rounded-[6px] px-6 py-3 hover:opacity-90 transition-opacity duration-200 mt-1 disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ background: "#4F46E5", boxShadow: "0 0 20px rgba(79,70,229,0.4)" }}
-            >
-              {formspree.submitting ? "Enviando..." : "Enviar solicitud →"}
-            </button>
-
-            <p className="text-sm text-[#6B7280] text-center mt-1">
-              O escríbenos directamente por{" "}
-              <a href="https://wa.me/51932927716" target="_blank" rel="noopener noreferrer" className="text-white underline hover:opacity-80 transition-opacity">
-                WhatsApp
-              </a>
-            </p>
-
-          </form>
-          )}
-        </div>
-      </motion.div>
+      <style>{`
+        @media (max-width: 768px) {
+          .ebook-grid {
+            grid-template-columns: 1fr !important;
+            gap: 40px !important;
+            text-align: center !important;
+          }
+          .ebook-img {
+            order: -1 !important;
+            margin-bottom: 12px !important;
+          }
+          .ebook-img img {
+            max-width: 200px !important;
+            margin: 0 auto !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }
